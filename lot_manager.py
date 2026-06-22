@@ -9,8 +9,8 @@ from PySide6.QtWidgets import (
     QListWidget, QListWidgetItem, QDoubleSpinBox, QHeaderView,
     QGroupBox, QSizePolicy
 )
-from PySide6.QtCore import Qt, Signal, QMimeData
-from PySide6.QtGui import QPixmap, QDragEnterEvent, QDropEvent, QFont
+from PySide6.QtCore import Qt, Signal, QMimeData, QSize
+from PySide6.QtGui import QPixmap, QIcon, QDragEnterEvent, QDropEvent, QFont
 
 from database import LotDB, LotImageDB
 
@@ -99,7 +99,7 @@ class LotFormWidget(QWidget):
 
         self.image_list = QListWidget()
         self.image_list.setViewMode(QListWidget.IconMode)
-        self.image_list.setIconSize(QPixmap(96, 96).size())
+        self.image_list.setIconSize(QSize(96, 96))
         self.image_list.setResizeMode(QListWidget.Adjust)
         self.image_list.setMaximumHeight(160)
         drop_layout.addWidget(self.image_list)
@@ -190,8 +190,9 @@ class LotFormWidget(QWidget):
         item = QListWidgetItem(os.path.basename(path))
         pixmap = QPixmap(path)
         if not pixmap.isNull():
-            scaled = pixmap.scaled(96, 96, Qt.KeepAspectRatio, Qt.SmoothTransformation)
-            item.setIcon(scaled)
+            scaled = pixmap.scaled(96, 96, Qt.AspectRatioMode.KeepAspectRatio,
+                                   Qt.TransformationMode.SmoothTransformation)
+            item.setIcon(QIcon(scaled))
         item.setData(Qt.UserRole, path)
         item.setToolTip(path)
         self.image_list.addItem(item)
